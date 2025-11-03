@@ -1,0 +1,105 @@
+/* ===== Färgtema ===== */
+:root{
+  --brand: #62b2ff;
+  --brand-dark:#4595e6;
+  --ink:#1f2d3d;
+  --muted:#7b8491;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --shadow:rgba(0,0,0,.08);
+}
+
+/* ===== Bas ===== */
+*{ box-sizing:border-box; }
+
+html,body{
+  margin:0; padding:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+}
+
+/* ===== Layout ===== */
+.cv-container{
+  display:grid;
+  grid-template-columns: 300px 1fr;
+  max-width:1040px;
+  margin:48px auto;
+  background:var(--card);
+  border-radius:16px;
+  box-shadow:0 10px 30px var(--shadow);
+  overflow:hidden;
+}
+
+/* ===== Sidofält ===== */
+.sidebar{
+  background: linear-gradient(180deg, var(--brand) 0%, var(--brand-dark) 100%);
+  color:#fff;
+  padding:32px 24px 40px;
+  text-align:center;
+}
+
+/* Profilbild */
+.profile-pic {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 16px;
+  border: 3px solid rgba(255,255,255,0.9);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* Text i sidofält */
+.sidebar h1{ font-size:1.7rem; margin:6px 0 2px; }
+.sidebar h2{ font-weight:500; font-size:1rem; opacity:.9; margin:0 0 20px; }
+
+.sidebar h3{
+  text-transform:uppercase; font-size:.85rem; letter-spacing:.08em;
+  margin:22px 0 10px; border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:6px;
+}
+.sidebar ul{ list-style:none; padding:0; margin:0; text-align:left; font-size:.95rem; }
+.sidebar li{ margin:6px 0; }
+.sidebar a{ color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35); }
+
+/* ===== Huvudinnehåll ===== */
+.content{ padding:40px 44px; }
+
+.content h3{
+  color:var(--brand);
+  border-bottom:2px solid var(--brand);
+  padding-bottom:6px;
+  margin:0 0 16px;
+  text-transform:uppercase;
+  font-size:.95rem; letter-spacing:.08em;
+}
+
+.job{ margin-bottom:22px; }
+.job h4{ margin:0; font-size:1.05rem; }
+.period{ display:block; margin:4px 0 8px; color:var(--muted); font-size:.92rem; }
+.stack{ color:var(--muted); font-size:.9rem; margin-top:6px; }
+
+ul{ margin:0; padding-left:20px; }
+ul li{ margin-bottom:6px; }
+
+.project-list{ list-style: none; padding:0; }
+.project-list li{ margin:10px 0; }
+.tags{ display:block; color:var(--muted); font-size:.9rem; }
+
+/* ===== Responsivt ===== */
+@media (max-width: 860px){
+  .cv-container{ grid-template-columns:1fr; margin:24px 16px; }
+  .content{ padding:28px; }
+}
+
+/* ===== Utskrift ===== */
+@media print{
+  body{ background:#fff; }
+  .cv-container{ box-shadow:none; margin:0; border-radius:0; }
+  a{ color:black; text-decoration:none; }
+  .sidebar{ color:#000; background:#fff; }
+  .sidebar a{ border:0; color:#000; }
+  .content h3{ color:#000; border-color:#000; }
+}
